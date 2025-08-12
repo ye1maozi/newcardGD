@@ -1,0 +1,5 @@
+# characters.csv - 角色配置文件
+id,name,profession,archetype,desc,hp,energy,max_energy,attack,defense,armor,energy_recover,hp_recover,init_hand,hand_limit,feature
+1,武器战,warrior,weapon,武器战士，擅长攻击,180,6,20,0,0,0,5,5,2,10,"{\"type\":\"add_buff\",\"target\":\"self\",\"buff_id\":\"addCardAttrs\",\"params\":[{\"target\":\"strike\",\"value\":2}]}"
+2,防战,warrior,defense,防御战士，擅长防御,200,8,20,0,2,0,5,5,2,10,"{\"type\":\"add_buff\",\"target\":\"self\",\"buff_id\":\"addCardAttrs\",\"params\":[{\"target\":\"defense\",\"value\":2}]}"
+3,狂暴战,warrior,berserker,狂暴战士，越战越勇,160,12,20,2,0,0,5,5,2,10,"{\"type\":\"add_buff\",\"target\":\"self\",\"buff_id\":\"lowhpAddAttack\",\"params\":[{\"hpper\":0.5,\"attack\":1}]}" 

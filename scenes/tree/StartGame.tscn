@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://dchlil53je1ut"]
+
+[ext_resource type="Script" uid="uid://bwj5eyxrumxcg" path="res://scripts/main.gd" id="1_ouy1h"]
+
+[node name="StartGame" type="Node2D" node_paths=PackedStringArray("UIRoot")]
+script = ExtResource("1_ouy1h")
+UIRoot = NodePath("ui")
+
+[node name="BattleManager" type="Node" parent="."]
+
+[node name="ui" type="Node" parent="."]

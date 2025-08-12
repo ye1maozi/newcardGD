@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://bwnqynutrgv6t"]
+
+[ext_resource type="Script" uid="uid://d17b4bd2ciaky" path="res://scripts/test/testMain.gd" id="1_quiqp"]
+
+[node name="ExampleTest" type="Node2D"]
+script = ExtResource("1_quiqp")

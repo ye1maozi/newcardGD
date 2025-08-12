@@ -1,0 +1,27 @@
+id,name,type,max_stacks,desc,triggers,logic,tag
+bleed,流血,keyword,10,每次行动造成伤害,["on_card_use"],{"action":"damage","amount":5},1
+inherent,固有,keyword,1,开局必定在手牌,["on_game_start"],{"action":"add_to_hand"},2
+addCardAttrs,加卡牌属性,buff,1,指定类型卡牌属性提升,["on_gain"],{"action":"modify_card_attr","target":"{target}","value":{value}},3
+lowhpAddAttack,低血高攻,buff,1,低于指定血量时攻击提升,["on_hp_change"],{"action":"modify_attack_when_lowhp","hpper":{hpper},"attack":{attack}},4
+poison,中毒,status,99,叠加层数伤害层数递减,["on_card_use"],{"action":"damage","amount":"{damage} * stacks"},5
+stealth,潜行,status,1,隐身状态无法被指定为目标,["on_gain"],{"action":"add_keyword","keyword":"untargetable"},6
+iron_block,铁块,keyword,5,抵挡指定次数伤害,["on_damage"],{"action":"block_damage","blocks":{blocks}},7
+force_field,力场,keyword,10,无视指定数值以下攻击,["on_damage"],{"action":"ignore_damage","threshold":{threshold}},8
+basic_training,基础训练,buff,1,所有打击牌伤害+1,["on_gain"],{"action":"modify_card_attr","target":"strike","value":1},9
+battle_stance,战斗姿态,buff,1,进入战斗姿态攻击+1,["on_gain"],{"action":"modify_attribute","attribute":"attack","value":1},10
+next_attack_bonus,下次攻击加成,buff,1,下次攻击牌+2攻击,["on_card_use"],{"action":"modify_next_card","type":"attack","value":2},11
+high_morale,士气高昂,buff,99,进入战斗姿态后下x张攻击牌+3攻击,["on_enter_stance"],{"action":"buff_next_attacks","amount":3,"count":"x"},12
+permanent_attack,永久攻击,buff,1,永久提升攻击,["on_gain"],{"action":"modify_attribute","attribute":"attack","value":2},13
+attack_counter,攻击计数,buff,1,每3张攻击牌+1攻击,["on_card_use"],{"action":"counter_attack_buff","count":3,"value":1},14
+wait_for_work,以逸待劳,buff,1,进入防御姿态抽1牌,["on_enter_stance"],{"action":"draw_cards","amount":1},15
+pain_stimulus,疼痛刺激,buff,1,累计受4次伤害抽1牌,["on_receive_damage"],{"action":"draw_cards","count":4,"amount":1},16
+demon_power,恶魔之力,buff,1,攻击牌消耗生命上限,["on_card_use"],{"action":"replace_cost","type":"attack","from":"energy","to":"max_hp"},17
+overdraft_life,透支生命,buff,1,受伤时优先扣生命上限,["on_receive_damage"],{"action":"damage_to_max_hp_if_lost_hp_gt_damage"},18
+thorns,荆棘,buff,99,受到攻击时反弹伤害,["on_be_attacked"],{"action":"reflect_damage","amount":1},19
+slow,减速,debuff,1,减速6秒,["on_gain"],{"action":"apply_slow","duration":6},20
+heavy_wound,重伤,status,99,无法打出,["on_draw"],{"action":"unplayable"},21
+dizzy,眩晕,status,99,可打出无效果,["on_play"],{"action":"none"},22 
+armor_bonus,护甲加成,buff,1,每次获得护甲时额外获得1点,["on_gain_armor"],{"action":"add_armor","amount":1},23
+skill_armor,技能护甲,buff,1,每打出1张技能牌获得2点护甲,["on_card_use"],{"action":"add_armor_on_skill","amount":2},24
+burning_explode,爆燃,buff,1,每抽到状态牌对所有敌方造成6点伤害,["on_draw_state"],{"action":"aoe_damage","amount":6},25
+surprise_draw,出其不意,buff,1,每抽到状态牌再抽1张牌,["on_draw_state"],{"action":"draw_cards","amount":1},26 
